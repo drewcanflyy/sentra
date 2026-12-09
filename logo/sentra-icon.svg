@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="512" height="512" viewBox="0 0 512 512" role="img" aria-label="Sentra"><title>Sentra</title><defs>
+<linearGradient id="s-blue" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6F80FF"/><stop offset=".45" stop-color="#3344DD"/><stop offset="1" stop-color="#1B2590"/></linearGradient>
+<linearGradient id="s-side" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1A2280"/><stop offset="1" stop-color="#0E1350"/></linearGradient>
+<linearGradient id="s-mag" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF7EC0"/><stop offset=".5" stop-color="#E6197F"/><stop offset="1" stop-color="#B00F62"/></linearGradient>
+<linearGradient id="s-gloss" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".7"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<filter id="s-soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5"/></filter>
+<path id="s-shield" d="M80 14 Q84 14 88 16 L128 30 Q134 32 134 38 V80 C134 116 110 138 80 150 C50 138 26 116 26 80 V38 Q26 32 32 30 L72 16 Q76 14 80 14 Z"/>
+<path id="s-spark" d="M0 -30 C2 -10 10 -2 30 0 C10 2 2 10 0 30 C-2 10 -10 2 -30 0 C-10 -2 -2 -10 0 -30 Z"/>
+<clipPath id="s-clip"><use href="#s-shield"/></clipPath>
+<g id="s-spark3d"><use href="#s-spark" fill="#7A0A43" transform="translate(0 3)"/><use href="#s-spark" fill="url(#s-mag)"/><path d="M0 -24 C1.5 -10 6 -4 14 -2" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="2.2" stroke-linecap="round"/></g>
+</defs><rect width="512" height="512" rx="112" fill="#0B1433"/><g transform="translate(96 92) scale(2)">
+<use href="#s-shield" fill="url(#s-side)" transform="translate(0 7)"/>
+<use href="#s-shield" fill="url(#s-blue)"/>
+<g clip-path="url(#s-clip)"><ellipse cx="66" cy="22" rx="78" ry="46" fill="url(#s-gloss)"/></g>
+<use href="#s-shield" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="2"/>
+<use href="#s-spark3d" transform="translate(80 82) scale(1.25)"/>
+<use href="#s-spark3d" transform="translate(110 52) scale(.38)"/></g></svg>

@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="ar-MA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sentra: chno howa</title>
+<meta name="claude:search" content="Sfe7a katchre7 b Darija l'projet Sentra, outil dyal l'hackathon kay7mi l3yalat w lbnat mn sextortion. Fiha les captures d'écran dyal les 3 parties Detect, Shield w Evidence, w chno kaydir kol wa7ed, w kifach katdir l'démo. Ghelaf azra9 w rose 3la fond crème.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@600;700&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: sa7bek kayhder m3a sa7bo, wadi7 w hadi2, bla mbalagha
+   IDEA: l'parcours dyal l'victime f 3 marahil (9bel, f west, men b3d), b7al rail f l'app
+   PICTURE: les vraies captures dyal Sentra, kbar, f cadre dyal écran
+   COLOUR and TYPE: crème #F7EFE9, navy #0B1433, azra9 #3344DD, rose #E6197F; Oswald l les titres, Figtree l texte
+   LAYOUT: bande azra9 f lwel, men b3d kol marhala: texte + capture, b tbdil l'jiha */
+:root{color-scheme:light dark;
+--bg:light-dark(#F7EFE9,#0B1433);--ink:light-dark(#0B1433,#F2ECE6);--soft:light-dark(#4a5170,#b9bfd8);
+--card:light-dark(#fff,#141f47);--line:light-dark(#e8ddd4,#26336a);--blue:#3344DD;--pink:#E6197F;
+--pinkink:light-dark(#b8125f,#ff6aa9);--blueink:light-dark(#2a37c0,#9aa6ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Figtree,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+h1,h2,h3{font-family:Oswald,Impact,sans-serif;font-weight:700;line-height:1.05;text-wrap:balance;margin:0}
+h1{font-size:clamp(38px,6vw,64px)}h2{font-size:clamp(30px,4vw,44px)}h3{font-size:21px;font-family:Figtree,sans-serif}
+p{margin:.6em 0;max-width:66ch}
+.hero{background:linear-gradient(160deg,#3344DD 0%,#2a33b8 60%,#0B1433 100%);color:#fff}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.brand{display:flex;align-items:center;gap:12px;font-weight:700;font-size:20px;margin-bottom:22px}
+.brand img{width:44px;height:44px;border-radius:12px}
+.hero p{color:#dfe3ff;font-size:18px}
+.hero .lead{font-size:20px;color:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.chip{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:6px 14px;font-size:14px}
+.shot{margin:0;border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 24px 60px rgba(11,20,51,.35),0 0 0 1px rgba(11,20,51,.08)}
+.shot img{display:block;width:100%;height:auto}
+.shot figcaption{font-size:14px;color:#4a5170;padding:10px 14px;background:#fff;border-top:1px solid #eee}
+.path{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:26px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+.step b{font-family:Oswald,sans-serif;font-size:26px;color:var(--pinkink);display:block}
+.step span{color:var(--soft);font-size:15px}
+.part{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.part.flip .text{order:2}
+.tag{display:inline-block;font-weight:700;color:#fff;background:var(--pink);border-radius:8px;padding:3px 10px;font-size:14px;margin-bottom:12px}
+.part h2{margin-bottom:10px}
+ul.list{padding:0;margin:14px 0 0;list-style:none;display:grid;gap:10px}
+ul.list li{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px 12px 40px;position:relative}
+ul.list li::before{content:"";position:absolute;left:15px;top:20px;width:10px;height:10px;border-radius:50%;background:var(--blue)}
+.alt{background:light-dark(#efe4db,#0f1a3f)}
+.quote{border-left:4px solid var(--pink);padding:6px 0 6px 16px;margin:16px 0;font-style:italic}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:20px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 22px}
+.box h3{margin-bottom:6px}
+ol.demo{margin:16px 0 0;padding-left:1.3em;display:grid;gap:10px}
+ol.demo li{padding-left:4px}
+code{font-family:ui-monospace,Consolas,monospace;font-size:.9em;background:light-dark(#efe4db,#1c2858);padding:2px 6px;border-radius:6px;overflow-wrap:anywhere}
+.done{color:light-dark(#127a4a,#5fd69a);font-weight:700}.todo{color:var(--pinkink);font-weight:700}
+footer{font-size:14px;color:var(--soft);text-align:center}
+@media(max-width:860px){.hero .wrap,.part{grid-template-columns:minmax(0,1fr)}.part.flip .text{order:0}.path,.grid2{grid-template-columns:minmax(0,1fr)}}
+@page{size:A4;margin:0}
+@media print{:root{color-scheme:light}body{font-size:13.5px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.band{padding:26px 34px}h1{font-size:40px}h2{font-size:28px}
+.hero .wrap,.part{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:26px}.part.flip .text{order:2}
+.path,.grid2{grid-template-columns:repeat(2,minmax(0,1fr))}.path{grid-template-columns:repeat(3,minmax(0,1fr))}
+.shot,.box,.step,ul.list li,ol.demo li{break-inside:avoid}.shot{animation:none;box-shadow:0 0 0 1px #ddd}
+section.band{break-inside:avoid}ul.list{gap:6px}ul.list li{padding:8px 12px 8px 34px}ul.list li::before{top:15px;left:13px}}
+@media(prefers-reduced-motion:no-preference){.shot{animation:rise .7s ease-out both}@keyframes rise{from{opacity:0;transform:translateY(16px)}}}
+</style>
+</head>
+<body>
+
+<header class="band hero">
+  <div class="wrap">
+    <div>
+      <div class="brand"><img src="logo.png" alt="">Sentra</div>
+      <h1>Sentra: outil kay7mi lbnat mn sextortion</h1>
+      <p class="lead">Wa7ed kaydkhol l chi bent f Instagram wla TikTok, kayakhd lha tsawer, men b3d kaybda yhddedha: "sifti liya lflous wla nnchr tsawerk". Sentra kay3awenha f kol marhala.</p>
+      <p>Projet dyal <b>Hackathon Stop Cyberviolence</b> (9 décembre 2026). Kheddamt fih bou7di. L'focus: l3yalat w lbnat.</p>
+      <div class="chips"><span class="chip">Detect: 9bel</span><span class="chip">Shield: f west</span><span class="chip">Evidence: men b3d</span></div>
+    </div>
+    <figure class="shot"><img src="shield.jpg" alt="Shield: conversation m3a l'mbtazz, w 3la limen les infos li tjem3o l l'police"><figcaption>Shield f l'khedma: kayjawb blasstek, w kayjme3 RIB, nmra, smiya l l'police.</figcaption></figure>
+  </div>
+</header>
+
+<section class="band">
+  <div class="wrap">
+    <h2>L'fikra f 3 marahil</h2>
+    <p>Kol attaque dyal sextortion katdouz b 3 marahil. Sentra fih outil l kol marhala, w kolhom f nfs l'app.</p>
+    <div class="path">
+      <div class="step"><b>1. Detect</b><span>9bel ma tbda l'mochkil: wach had l'compte li dkhol lik fake?</span></div>
+      <div class="step"><b>2. Shield</b><span>F west l'chantage: chno tjawbi bla ma tkhaf w bla ma tkhalsi.</span></div>
+      <div class="step"><b>3. Evidence</b><span>Men b3d: rapport wajed l plainte f E-Blagh (DGSN) wla f commissariat.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt">
+  <div class="wrap part">
+    <div class="text">
+      <span class="tag">01 Detect</span>
+      <h2>Kat7ett lien dyal l'profil, kay3tik score</h2>
+      <p>Lbent kat7ett lien dyal l'compte li tasel biha. Sentra kaychouf les signes dyal les comptes dyal sextortion w kay3ti pourcentage dyal l'khatar.</p>
+      <ul class="list">
+        <li>Compte jdid (b7al 4 ayam), kayfollowi bzzf w 9lil li kayfollowiwh, 2 posts ghir.</li>
+        <li>Tswira dyal l'profil kayna f comptes khrin (ghaliban maser9a).</li>
+        <li>Les chiffres kayjiw men <b>screenshots</b>: kat7ett capture dyal l'profil w "About this account", w Sentra kay9raha f l'PC (OCR), ma kaytsift walou.</li>
+        <li>Ila 3ndna clés dyal les API officielles (X, Instagram Business, TikTok), kayjib les infos bou7do.</li>
+        <li>Kay39el 3la l'profil: tani mrra t7ett ghir lien, kolchi kayrja3.</li>
+      </ul>
+    </div>
+    <figure class="shot"><img src="detect.jpg" alt="Detect: profil @adam.style_22 b score 87% High risk"><figcaption>L'example: @adam.style_22, 87%, khatar kbir. Kol sbab kayban b les points dyalo.</figcaption></figure>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap part flip">
+    <div class="text">
+      <span class="tag">02 Shield</span>
+      <h2>L'AI katjawb, nti tnfssi</h2>
+      <p>Lbent kat7ett l'message li wslha men l'mbtazz. Shield kay9ter7 jawab hadi, w <b>walou ma kaytsift bla ma twaf9 3lih</b> (Approve &amp; copy).</p>
+      <p class="quote">L'hadaf: nrb7o l'w9t, w nkhelliw l'mbtazz y3ti b rasso RIB, nmra dyal tele, smiya, compte. Kolchi kaytjme3 l l'police.</p>
+      <ul class="list">
+        <li>Kayjawb b <b>nfs l'lougha</b>: Darija, Français wla English.</li>
+        <li>Ila gal ghir "salam" wla "hi", kayjawb 3adi, bla khouf.</li>
+        <li>Ila tleb lflous: kay3ti excuse (l'bank blokat, l'wakala msdouda…) w kaysowl 3la la méthode, smiya, nmra. Ma kay3awedch nfs l'excuse.</li>
+        <li>3omro ma kaywa3ad b lflous, ma kayhderch 3la l'police, ma kay3tich infos chakhsiya.</li>
+        <li>Kayn "plan" mkteb b yeddi, w l'AI (Groq) ghir katbeddel l'klam. Ila l'internet t9te3, Shield ba9i khddam.</li>
+      </ul>
+    </div>
+    <figure class="shot"><img src="shield.jpg" alt="Shield: conversation w liste dyal les infos li tjem3o"><figcaption>F 4 messages, tjem3o: RIB, tele, 3000 MAD, smiya Karim Benali, CashPlus, @karim.pay2.</figcaption></figure>
+  </div>
+</section>
+
+<section class="band alt">
+  <div class="wrap part">
+    <div class="text">
+      <span class="tag">Bonus</span>
+      <h2>W9ef tsawer 9bel ma ytnchrou</h2>
+      <p>F Shield kayna carte katwerri lbent fin t9der tbloki tsawerha: <b>StopNCII.org</b> (ila 3ndha 18 3am wla kter) w <b>Take It Down</b> (ila tsawer t9adou 9bel 18 3am).</p>
+      <p>Katdir "empreinte" dyal tswira f tilifounha, w Instagram, Facebook, TikTok… kaybloquiwha 9bel ma ytnchr. Tsawer ma kaykhrjouch men tilifoun.</p>
+      <p>F l'ster lfou9 dyal Shield kaynin 4 nasa2i7: ma tkhalsich, ma tmse7i walou, ma tsifti walou jdid, w nti machi bou7dek.</p>
+    </div>
+    <figure class="shot"><img src="stop-photos.jpg" alt="Carte Stop the photos from spreading m3a StopNCII w Take It Down"><figcaption>"Right now" w les liens StopNCII / Take It Down.</figcaption></figure>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap part flip">
+    <div class="text">
+      <span class="tag">03 Evidence</span>
+      <h2>Rapport wajed l plainte</h2>
+      <p>B click wa7ed, Sentra kayjme3 kolchi f rapport: score dyal Detect, les red flags, conversation kamla b l'wa9t, w ga3 les infos li tjem3o (RIB, tele, smiya, compte).</p>
+      <ul class="list">
+        <li>Kaytprinta PDF, l E-Blagh (DGSN) wla l commissariat.</li>
+        <li>Fih <b>empreinte SHA-256</b>: ila tbeddel 7ta 7arf f l'fichier, l'empreinte katbeddel. Hadchi kayboun belli l'preuve ma tl3abch fiha.</li>
+        <li>Kayn ta l'fichier JSON dyal l'preuve.</li>
+        <li>Kayn "Next steps": kifach tdir plainte, StopNCII, w kifach tsignali l'compte.</li>
+      </ul>
+    </div>
+    <figure class="shot"><img src="evidence.jpg" alt="Rapport Incident report SENTRA avec score, photo, conversation et empreinte SHA-256"><figcaption>Incident report: resumé, tswira dyal l'profil, score, w l'empreinte SHA-256 3la limen.</figcaption></figure>
+  </div>
+</section>
+
+<section class="band alt">
+  <div class="wrap">
+    <h2>Kifach mbni</h2>
+    <div class="grid2">
+      <div class="box"><h3>Technique</h3><p>Server <b>Node.js 22</b> (sans framework), front-end HTML/CSS/JS 3adi, animations b GSAP. L'AI: <b>Groq</b> (modèle <code>gpt-oss-120b</code>). OCR dyal screenshots b <b>Tesseract.js</b> f navigateur.</p></div>
+      <div class="box"><h3>Vie privée</h3><p>L'case kaytkhzen ghir f navigateur dyal lbent (localStorage). Les screenshots kayt9raw f l'PC. L'7aja l'wa7ida li katkhrej hiya texte dyal conversation l l'AI bach ykteb l'jawab. Les clés dyal l'API kaybqaw f server.</p></div>
+      <div class="box"><h3>Ila ma kanch l'internet</h3><p>Shield 3ndo réponses mktobin b yeddi b 3 loughat, donc l'démo katkhdem dima 7ta bla AI.</p></div>
+      <div class="box"><h3>Mobile</h3><p>L'app katkhdem f tilifoun: les 3 onglets katwli lfou9, w l'rapport kayt9ad m3a l'écran sghir.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2>L'démo f 2 d9aye9</h2>
+    <ol class="demo">
+      <li><b>Detect:</b> click 3la <b>Try the example link</b>, men b3d <b>Analyze</b>. Kaytl3 87%, khatar kbir.</li>
+      <li><b>Shield:</b> click 3la <b>Demo: simulate blackmailer</b>, men b3d <b>Approve &amp; copy</b>. 3awed 4 merrat. Chouf les infos kaytzado f "Collected for the police".</li>
+      <li><b>Evidence:</b> click 3la <b>Generate report</b>, men b3d <b>Print / Save as PDF</b>.</li>
+      <li><b>New case</b> lfou9 bach tbda men jdid.</li>
+    </ol>
+    <p>Bach tlanci l'projet: <code>npm install</code> men b3d <code>npm start</code>, w 7ell <code>http://localhost:3001</code>. L'AI khassha <code>GROQ_API_KEY</code> f fichier <code>.env</code>.</p>
+  </div>
+</section>
+
+<section class="band alt">
+  <div class="wrap grid2">
+    <div class="box"><h3 class="done">Chno wajed</h3><p>Les 3 outils khddamin men lwel l lakher. Shield tjerreb f 36 jawab b 3 loughat bla ghalat. Detect b screenshots w profils m39oula. Rapport PDF + JSON + SHA-256. Liens StopNCII / Take It Down. L'app khddama f mobile.</p></div>
+    <div class="box"><h3 class="todo">Chno ba9i</h3><p>Les API officielles dyal X, Instagram w TikTok mktobin walakin ma 3ndnach les clés, donc ma tjerbouch b données 7a9i9iya. Detect ba9i khasso screenshots bach yjib les chiffres dyal ay profil jdid. Kayn chi 7wayej dyal l'interface b l'Anglais, machi b Darija.</p></div>
+  </div>
+</section>
+
+<footer class="band">Sentra, prototype dyal hackathon. Les noms w les numéros f les captures kolhom dyal démo.</footer>
+
+</body>
+</html>

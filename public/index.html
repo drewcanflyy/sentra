@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sentra – Protection against sextortion</title>
+<link rel="icon" href="sentra-icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/oswald-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/figtree-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<aside class="rail">
+  <div class="brand">
+    <img src="sentra-icon.svg" alt="" width="40" height="40">
+    <p class="brand-name">Sentra</p>
+  </div>
+
+  <nav class="timeline" role="tablist" aria-label="Sentra tools" aria-orientation="vertical">
+    <svg class="wave" aria-hidden="true" focusable="false">
+      <defs>
+        <linearGradient id="wave-fade" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#E6197F" stop-opacity=".55"/>
+          <stop offset="1" stop-color="#E6197F" stop-opacity=".18"/>
+        </linearGradient>
+      </defs>
+      <path class="wave-base" stroke="url(#wave-fade)"/>
+      <path class="wave-live"/>
+    </svg>
+    <span class="tab-band" aria-hidden="true"></span>
+    <button class="tab active" role="tab" aria-selected="true" aria-controls="panel-radar" id="tab-radar" data-panel="radar">
+      <span class="tab-node" aria-hidden="true"></span>
+      <span class="tab-title"><span class="tab-num">01</span> Detect</span>
+      <span class="tab-when">Before</span>
+      <span class="tab-desc">Risk score for a profile link</span>
+    </button>
+    <button class="tab" role="tab" aria-selected="false" aria-controls="panel-fa5" id="tab-fa5" data-panel="fa5" tabindex="-1">
+      <span class="tab-node" aria-hidden="true"></span>
+      <span class="tab-title"><span class="tab-num">02</span> Shield</span>
+      <span class="tab-when">During</span>
+      <span class="tab-desc">Calm replies, details for the police</span>
+    </button>
+    <button class="tab" role="tab" aria-selected="false" aria-controls="panel-dossier" id="tab-dossier" data-panel="dossier" tabindex="-1">
+      <span class="tab-node" aria-hidden="true"></span>
+      <span class="tab-title"><span class="tab-num">03</span> Evidence</span>
+      <span class="tab-when">After</span>
+      <span class="tab-desc">Report for E-Blagh (DGSN)</span>
+    </button>
+  </nav>
+
+  <div class="rail-foot">
+    <span id="ai-badge" class="badge">Checking AI…</span>
+    <button id="reset-all" class="btn rail-btn" type="button">New case</button>
+  </div>
+</aside>
+
+<main>
+  <!-- DETECT -->
+  <section id="panel-radar" class="panel active" role="tabpanel" aria-labelledby="tab-radar">
+    <div class="panel-head">
+      <h1>Spot the scam before it starts.</h1>
+      <p class="lead">Paste the link of the profile that contacted you. Detect checks it for the red flags of sextortion accounts.</p>
+    </div>
+    <div class="grid-2">
+      <form id="radar-form" class="card pad" autocomplete="off">
+        <label class="field">
+          <span>Profile link</span>
+          <input id="r-link" class="link-input" type="text" placeholder="https://www.instagram.com/username" required>
+        </label>
+        <div class="actions">
+          <button class="btn primary" type="submit">Analyze</button>
+          <button id="radar-example" class="btn ghost" type="button">Try the example link</button>
+        </div>
+        <p class="hint">Works with Instagram, TikTok, Facebook, X, Snapchat, YouTube and other public links.</p>
+        <p id="r-api-line" class="api-line" hidden></p>
+        <p id="r-api-status" class="api-status" aria-live="polite"></p>
+
+        <div id="r-shots" class="shot-drop">
+          <div class="shot-copy">
+            <p class="shot-title">Fill it in from screenshots</p>
+            <p class="shot-sub">Drop or paste (Ctrl+V) screenshots of the profile and of “About this account”, from any app. Sentra reads the numbers on this computer.</p>
+            <p id="r-shots-status" class="shot-status" aria-live="polite"></p>
+          </div>
+          <label class="btn ghost shot-btn">
+            <input id="r-shots-input" class="sr-only" type="file" accept="image/*" multiple>
+            Choose screenshots
+          </label>
+        </div>
+
+        <details id="r-details" class="more">
+          <summary>Add what you saw on the profile (optional, makes the score more accurate)</summary>
+          <p class="hint about-hint">On Instagram, open the profile, tap <b>⋯</b> then <b>About this account</b> to see the date it joined.</p>
+          <div class="row-2">
+            <label class="field"><span>Date joined</span><input id="r-joined" type="month"></label>
+            <label class="field"><span>Account age in days, if you know it</span><input id="r-age" type="number" min="0" placeholder="e.g. 4"></label>
+          </div>
+          <div class="row-3">
+            <label class="field"><span>Posts</span><input id="r-posts" type="number" min="0" placeholder="e.g. 2"></label>
+            <label class="field"><span>Followers</span><input id="r-followers" type="number" min="0" placeholder="e.g. 180"></label>
+            <label class="field"><span>Following</span><input id="r-following" type="number" min="0" placeholder="e.g. 5100"></label>
+          </div>
+          <div class="field">
+            <p class="field-label" id="r-photo-label">Profile photo</p>
+            <div class="upload-row">
+              <div id="r-photo-preview" class="upload-preview" aria-hidden="true"></div>
+              <label class="btn quiet upload-btn">
+                <input id="r-photo-file" class="sr-only" type="file" accept="image/*" aria-labelledby="r-photo-label">
+                <span id="r-photo-btn-text">Add a screenshot of the photo</span>
+              </label>
+              <button id="r-photo-remove" class="link-btn" type="button" hidden>Remove</button>
+            </div>
+            <p class="hint upload-hint">The picture stays on this computer. It is shown in the result and the Evidence report.</p>
+          </div>
+          <fieldset class="checks">
+            <legend>What happened</legend>
+            <label><input id="r-private" type="checkbox"> The account is private</label>
+            <label><input id="r-photo" type="checkbox"> Profile photo found on other accounts (reverse image search)</label>
+            <label id="r-photo-accounts-field" class="field photo-accounts" hidden>
+              <span>Accounts with the same photo, one per line</span>
+              <textarea id="r-photo-accounts" rows="3" placeholder="instagram.com/other.name&#10;@another_name"></textarea>
+            </label>
+            <label><input id="r-asked" type="checkbox"> Asked for intimate photos or video quickly</label>
+            <label><input id="r-move" type="checkbox"> Pushed to move to WhatsApp, Telegram or video call</label>
+            <label><input id="r-mutual" type="checkbox"> No mutual friends or followers</label>
+          </fieldset>
+        </details>
+      </form>
+
+      <div id="radar-result" class="card pad result empty" aria-live="polite">
+        <p class="muted">The risk score appears here.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SHIELD -->
+  <section id="panel-fa5" class="panel" role="tabpanel" aria-labelledby="tab-fa5" hidden>
+    <div class="panel-head">
+      <h1>The AI talks. You breathe.</h1>
+      <p class="lead">Paste each message you receive. Shield suggests a calm reply, and nothing is sent without your approval.</p>
+    </div>
+    <div class="fa5-layout">
+      <div class="stack">
+        <section class="card chat-card">
+          <div class="card-head">
+            <h2>Conversation <span id="chat-count" class="count"></span></h2>
+            <div class="chat-head-actions">
+              <select id="shield-lang" class="lang-select" aria-label="Reply language">
+                <option value="auto">Auto language</option>
+                <option value="Moroccan Darija">Darija</option>
+                <option value="French">Français</option>
+                <option value="English">English</option>
+              </select>
+              <button id="simulate" class="btn quiet" type="button">Demo: simulate blackmailer</button>
+            </div>
+          </div>
+          <div id="chat-log" class="chat-log" aria-live="polite">
+            <p class="muted chat-empty">No messages yet. Paste the first message you received.</p>
+          </div>
+          <form id="incoming-form" class="incoming">
+            <label class="sr-only" for="incoming-text">Message received from the blackmailer</label>
+            <textarea id="incoming-text" rows="1" placeholder="Paste the blackmailer’s new message…"></textarea>
+            <button class="btn soft" type="submit">Add message</button>
+          </form>
+          <div id="s-shots" class="shot-drop chat-shot-drop">
+            <div class="shot-copy">
+              <p class="shot-title">Or upload conversation screenshots</p>
+              <p class="shot-sub">Drop or paste (Ctrl+V) chat screenshots. Sentra reads the messages for AI &amp; saves them to the Evidence report.</p>
+              <p id="s-shots-status" class="shot-status" aria-live="polite"></p>
+            </div>
+            <label class="btn ghost shot-btn">
+              <input id="s-shots-input" class="sr-only" type="file" accept="image/*" multiple>
+              Add screenshots
+            </label>
+          </div>
+          <div id="s-shots-gallery" class="shot-thumbs" hidden></div>
+        </section>
+
+        <section id="suggestion" class="card suggestion" hidden>
+          <div class="suggestion-head">
+            <p class="suggestion-label">Suggestion <span id="suggestion-source" class="pill"></span></p>
+            <div class="actions">
+              <button id="regenerate-reply" class="btn ghost" type="button">Try another</button>
+              <button id="approve-reply" class="btn primary" type="button">Approve &amp; copy</button>
+            </div>
+          </div>
+          <textarea id="suggestion-text" rows="1" aria-label="Suggested reply, you can edit it"></textarea>
+        </section>
+      </div>
+
+      <aside class="stack">
+        <section class="card">
+          <div class="card-head">
+            <h2>Collected for the police</h2>
+            <span class="count">Newest last</span>
+          </div>
+          <ul id="collected" class="collected"><li class="muted">Bank details, phone numbers, names and accounts appear here automatically.</li></ul>
+          <div id="collected-foot" class="collected-foot" hidden>
+            <p id="collected-count"></p>
+            <button class="link-btn" type="button" data-open="dossier">Open Evidence <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          </div>
+        </section>
+        <section class="card">
+          <div class="card-head"><h2>Right now</h2></div>
+          <ol class="rules">
+            <li><b>Don’t pay.</b> Paying almost never stops them; they ask again.</li>
+            <li><b>Don’t delete anything.</b> Every message is evidence.</li>
+            <li><b>Don’t send anything new.</b> No photos, no personal details.</li>
+            <li><b>You are not alone.</b> Report on E-Blagh (DGSN) or at a police station.</li>
+          </ol>
+        </section>
+        <section class="card takedown" aria-labelledby="takedown-title">
+          <h2 id="takedown-title">Stop the photos from spreading</h2>
+          <p>Make a fingerprint of the photos on your own phone. Instagram, Facebook, TikTok and other partner apps then block them before anyone can post them. <b>The photos never leave your phone.</b></p>
+          <div class="takedown-links">
+            <a class="takedown-link" href="https://stopncii.org" target="_blank" rel="noopener noreferrer">
+              <span><b>StopNCII.org</b><small>You are 18 or older</small></span>
+              <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M6 3h7v7M13 3 4 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <a class="takedown-link" href="https://takeitdown.ncmec.org" target="_blank" rel="noopener noreferrer">
+              <span><b>Take It Down</b><small>The photos were taken before you were 18</small></span>
+              <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M6 3h7v7M13 3 4 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+          </div>
+          <p class="takedown-note">Free. Both open in a new tab and work even if nothing has been posted yet.</p>
+        </section>
+      </aside>
+    </div>
+  </section>
+
+  <!-- EVIDENCE -->
+  <section id="panel-dossier" class="panel" role="tabpanel" aria-labelledby="tab-dossier" hidden>
+    <div class="panel-head">
+      <h1>Evidence, ready for the complaint.</h1>
+      <p class="lead">One click builds a timestamped report. Its SHA-256 fingerprint proves the content was not changed after it was generated.</p>
+    </div>
+    <div class="dossier-layout">
+      <div class="dossier-main">
+        <div id="report-empty" class="card report-empty">
+          <img src="shield.svg" alt="" width="88" height="89">
+          <p class="report-empty-title">Your report appears here.</p>
+          <p class="muted">It gathers the Detect score, the full conversation and every detail Shield collected.</p>
+        </div>
+        <article id="report" class="report" hidden></article>
+      </div>
+      <aside class="card pad dossier-controls">
+        <label class="field">
+          <span>Notes for the police (optional)</span>
+          <textarea id="notes" rows="3" placeholder="e.g. First contact on Instagram on 12/11, the account was deleted afterwards."></textarea>
+        </label>
+        <div class="stack-actions">
+          <button id="build-report" class="btn primary" type="button">Generate report</button>
+          <button id="print-report" class="btn ghost" type="button" disabled>Print / Save as PDF</button>
+          <button id="download-json" class="btn ghost" type="button" disabled>Download evidence (JSON)</button>
+        </div>
+        <div id="seal" class="seal" hidden>
+          <p class="seal-label">SHA-256 fingerprint</p>
+          <p id="seal-hash" class="seal-hash"></p>
+          <p class="hint">Any change to the evidence file changes this fingerprint.</p>
+        </div>
+      </aside>
+    </div>
+  </section>
+</main>
+
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+<script src="vendor/gsap.min.js"></script>
+<script src="app.js" type="module"></script>
+</body>
+</html>
